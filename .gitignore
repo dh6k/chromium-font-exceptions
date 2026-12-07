@@ -1,0 +1,7 @@
+# Signing key — NEVER commit. Same key => same extension ID.
+*.pem
+key.pem
+# Built artifacts
+*.crx
+dist/
+dist-out/
