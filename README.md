@@ -27,6 +27,18 @@ Sang tab khác: MiSans quay lại.
 Bấm icon extension trên tab bất kỳ để thêm/bỏ domain đó khỏi ngoại lệ
 (icon có dấu ✓ nghĩa là trang này đang dùng font của web).
 
+### Máy Windows chưa có MiSans thì sao
+
+Extension chỉ ép `font-family: 'MiSans', sans-serif` — nó không mang font
+theo. Máy nào chưa cài MiSans thì trình duyệt không tìm thấy font đó, nó
+rơi về `sans-serif` mặc định của máy (trên Windows thường là Segoe UI /
+Arial), tức là extension coi như không có tác dụng.
+
+Muốn có tác dụng thì cài MiSans lên máy đó trước: tải zip ở
+https://hyperos.mi.com/font/en/download/, giải nén, chọn hết file `.ttf`,
+chuột phải → Install, rồi khởi động lại trình duyệt. Xong thì extension
+chạy y như trên Nyarch.
+
 ## Vì sao không port nguyên si được
 
 Bản Firefox dựa vào API riêng của Firefox (`browserSettings.useDocumentFonts`)
