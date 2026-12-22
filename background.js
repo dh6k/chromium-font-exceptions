@@ -3,8 +3,8 @@
 // Chromium KHONG co cong tac "bo qua font cua web" nhu Firefox
 // (browserSettings.useDocumentFonts), cung khong co chrome.fontSettings
 // nao chan duoc font web tu chi dinh. Nen ban nay doi co che: khong doi
-// setting nua, ma chen CSS ep font-family ve MiSans cho moi trang,
-// tru cac domain trong danh sach ngoai le.
+// setting nua, ma chen CSS ep font-family ve One UI Sans APP VF cho
+// moi trang, tru cac domain trong danh sach ngoai le.
 //
 // Han che co huu (da noi o ban Firefox, ben nay nang hon):
 //  - Icon font de vo: CSS !important de len ca font cua icon. Ban nay
@@ -12,7 +12,7 @@
 //    khong bao het moi kieu icon tren doi. Neu thay icon thanh o vuong,
 //    them domain do vao ngoai le bang cach bam icon extension.
 //  - Code editor / trang can monospace (Google Docs, GitHub code view...)
-//    se bi ep ve MiSans. Cung xu ly bang ngoai le.
+//    se bi ep ve One UI Sans. Cung xu ly bang ngoai le.
 //  - File font cua web van tai ve (chi bi ep ve mat hien thi), khong
 //    chan request nhu DNR. Chan request se lam icon vo han, nen ban
 //    nay co tinh KHONG chan.
@@ -40,7 +40,7 @@ function isExcepted(host, exceptions) {
 }
 
 // Badge "✓" = trang nay dang dung font cua web (nam trong ngoai le).
-// Khong badge = dang ep MiSans.
+// Khong badge = dang ep One UI Sans.
 async function refreshBadge(tabId) {
   try {
     const tab = await chrome.tabs.get(tabId);
@@ -52,8 +52,8 @@ async function refreshBadge(tabId) {
     await chrome.action.setTitle({
       tabId,
       title: excepted
-        ? `Font Exceptions: ${host} dang dung font cua web (bam de ep MiSans)`
-        : `Font Exceptions: ${host} dang ep MiSans (bam de cho dung font cua web)`,
+        ? `Font Exceptions: ${host} dang dung font cua web (bam de ep One UI Sans)`
+        : `Font Exceptions: ${host} dang ep One UI Sans (bam de cho dung font cua web)`,
     });
   } catch {
     // Tab dong truoc khi doc xong, bo qua.

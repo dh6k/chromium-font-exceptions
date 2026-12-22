@@ -1,4 +1,9 @@
-// Chen CSS ep font ve MiSans cho moi trang, tru domain ngoai le.
+// Chen CSS ep font ve One UI Sans cho moi trang, tru domain ngoai le.
+// Family that trong file OneUISans-VF.ttf (dump dm3q) la
+// "One UI Sans APP VF" -- khong phai "One UI Sans VF" hay
+// "OneUISansVF", ghi sai la fallback lang. Font nay khong co
+// CJK/Hangul/kana, glyph thieu roi ve sans-serif he thong
+// (fontconfig tren Nyarch: Noto Sans CJK). Truoc v1.2 ep MiSans.
 // Chay o document_start de han che chop font luc load trang.
 //
 // LUU Y (fix 07/12/2026): Project VORAPIS v3 co mot MutationObserver
@@ -8,12 +13,12 @@
 // (chua ke luc document_start thi document.head chua co, style phai
 // bam vao documentElement nen cang khong qua duoc guard
 // body/head.contains cua no). Vi vay tren YouTube + VORAPIS, font roi
-// ve Arial cua www-core.css, trong khi YouTube goc thi MiSans van ap
+// ve Arial cua www-core.css, trong khi YouTube goc thi font ep van ap
 // dung binh thuong. Fix: gan class "stylus" cho style (tuc la "day la
 // user style, dung xoa") + tu chen lai neu bi go.
 
 const DEFAULT_EXCEPTIONS = ["gemini.google.com"];
-const STYLE_ID = "font-exceptions-misans";
+const STYLE_ID = "font-exceptions-oneui";
 
 // Loai tru cac element co kha nang la icon font, de icon khoi vo
 // vi bi !important de len. Khong bao het moi kieu icon, nen neu gap
@@ -25,8 +30,8 @@ const ICON_EXCLUDE =
   ':not([class*="iconfont"]):not([class*="glyph"]):not([class*="mdi"])';
 
 const CSS =
-  "html{font-family:'MiSans',sans-serif !important}" +
-  `body${ICON_EXCLUDE},body *${ICON_EXCLUDE}{font-family:'MiSans',sans-serif !important}`;
+  "html{font-family:'One UI Sans APP VF',sans-serif !important}" +
+  `body${ICON_EXCLUDE},body *${ICON_EXCLUDE}{font-family:'One UI Sans APP VF',sans-serif !important}`;
 
 function isExcepted(host, exceptions) {
   return exceptions.some((d) => host === d || host.endsWith("." + d));

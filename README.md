@@ -22,55 +22,66 @@ git clone https://github.com/dh6k/chromium-font-exceptions.git
 
 Mở `brave://extensions` → bật **Developer mode** → **Load unpacked** →
 chọn thư mục vừa clone. Mở Gemini: font web được dùng như bình thường.
-Sang tab khác: MiSans quay lại.
+Sang tab khác: One UI Sans quay lại.
 
 Bấm icon extension trên tab bất kỳ để thêm/bỏ domain đó khỏi ngoại lệ
 (icon có dấu ✓ nghĩa là trang này đang dùng font của web).
 
-### Máy Windows chưa có MiSans thì sao
+### Máy chưa có One UI Sans thì sao
 
-Extension chỉ ép `font-family: 'MiSans', sans-serif` — nó không mang font
-theo. Máy nào chưa cài MiSans thì trình duyệt không tìm thấy font đó, nó
-rơi về `sans-serif` mặc định của máy (trên Windows thường là Segoe UI /
+Extension chỉ ép `font-family: 'One UI Sans APP VF', sans-serif` — nó không
+mang font theo. Máy nào chưa cài font đó thì trình duyệt không tìm thấy,
+nó rơi về `sans-serif` mặc định của máy (trên Windows thường là Segoe UI /
 Arial), tức là extension coi như không có tác dụng.
 
-Muốn có tác dụng thì cài MiSans lên máy đó trước: tải zip ở
-https://hyperos.mi.com/font/en/download/, giải nén, chọn hết file `.ttf`,
-chuột phải → Install, rồi khởi động lại trình duyệt. Xong thì extension
-chạy y như trên Nyarch.
+Lưu ý tên family: file tên `OneUISans-VF.ttf` nhưng family thật bên trong
+là **`One UI Sans APP VF`** — không phải `One UI Sans VF` hay
+`OneUISansVF`. Ghi sai tên là fallback lặng, trông như extension không chạy.
+
+Muốn có tác dụng thì cài font lên máy đó trước. Trên Nyarch:
+`fonts/install-oneui-sans.sh` trong `dh6k/nyarch-utilities` (tự tải từ dump
+dm3q trên dumps.tadiphone.dev). Trên Windows: tải `OneUISans-VF.ttf` từ
+dump đó, chuột phải → Install, rồi khởi động lại trình duyệt.
 
 ## Vì sao không port nguyên si được
 
 Bản Firefox dựa vào API riêng của Firefox (`browserSettings.useDocumentFonts`)
 để bật/tắt công tắc "dùng font của web" theo tab. Chromium không có công tắc
 đó — `chrome.fontSettings` chỉ đặt font mặc định, web vẫn thắng. Nên bản này
-đổi cơ chế: không đổi setting nữa, mà chèn CSS ép `font-family` về MiSans cho
-mọi trang, trừ domain trong danh sách ngoại lệ — mặc định `gemini.google.com`.
+đổi cơ chế: không đổi setting nữa, mà chèn CSS ép `font-family` về
+`One UI Sans APP VF` cho mọi trang, trừ domain trong danh sách ngoại lệ —
+mặc định `gemini.google.com`.
 
 ## Cài trên Helium
 
 1. Mở `chrome://extensions` → bật **Developer mode**.
 2. **Load unpacked** → chọn thư mục `chromium-font-exceptions`.
-3. Mở Gemini: font web được dùng như bình thường. Sang tab khác: MiSans quay lại.
+3. Mở Gemini: font web được dùng như bình thường. Sang tab khác: One UI Sans quay lại.
 4. Bấm icon extension trên tab bất kỳ để thêm/bỏ domain đó khỏi ngoại lệ
    (icon có dấu ✓ nghĩa là trang này đang dùng font của web).
 
 ## Lưu ý
 
 - Trên Chromium mặc định vốn đã dùng font của web, nên extension này chỉ có
-  nghĩa khi anh muốn **ngược lại: ép MiSans khắp nơi trên Helium, trừ Gemini
+  nghĩa khi anh muốn **ngược lại: ép One UI Sans khắp nơi trên Helium, trừ Gemini
   ra** — đúng ý anh hỏi lúc sáng. Nếu chỉ cần Gemini hết cắt chữ thì bên
   Chromium vốn không bị lỗi đó, không cần cài.
 - Icon font dễ vỡ: CSS `!important` đè lên cả font của icon. Bản này đã trừ
   các element có class kiểu icon/fa/material-icons…, nhưng không bao hết.
   Gặp trang nào icon thành ô vuông thì bấm icon extension để cho trang đó
   vào ngoại lệ.
-- Trang cần monospace (code editor, Google Docs…) cũng bị ép về MiSans —
+- Trang cần monospace (code editor, Google Docs…) cũng bị ép về One UI Sans —
   xử lý bằng ngoại lệ như trên.
 - File font của web vẫn tải về, chỉ bị ép về mặt hiển thị. Cố tình không
   chặn request font: chặn thì icon vỡ hẳn, không cứu được bằng CSS nữa.
 - Load unpacked thì không cần ký; Helium giữ nguyên sau khi khởi động lại,
   khác với temporary add-on bên Firefox.
+- **v1.2 (23/12/2026):** đổi font ép từ MiSans sang
+  `One UI Sans APP VF` (theo font hệ thống Nyarch). Font này không có
+  CJK/Hangul/kana nên chữ CJK rơi về `sans-serif` hệ thống (Nyarch:
+  Noto Sans CJK qua fontconfig) — không tofu, nhưng mặt chữ CJK khác
+  hẳn Latin. Chưa chạy `install-oneui-sans.sh` trên máy thì extension
+  bản mới vẫn chỉ rơi về `sans-serif` mặc định như cũ, không vỡ gì.
 - **Fix 07/12/2026 (v1.1):** Project VORAPIS v3 có observer xóa mọi thẻ
   `<style>` không có class `v3`/`stylus`, nên style ép font bị xóa ngay
   trên YouTube + VORAPIS (YouTube gốc không bị). Bản này gán class
